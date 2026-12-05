@@ -2,15 +2,14 @@
   "entries": [
     {
       "category": "Любимая актриса",
-      "title": "молодая Gillian Anderson",
-      "description": "",
+      "title": "Gillian Anderson",
+      "description": "молодая",
       "image": "/assets/anderson.png",
       "frames": "/assets/anderson-frames.png"
     },
     {
       "category": "Любимая игра",
       "title": "Little Nightmares",
-      "description": "",
       "image": "/assets/nightmares.png",
       "frames": "/assets/nightmares-frames.png"
     }
