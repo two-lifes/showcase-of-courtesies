@@ -29,6 +29,21 @@
         "/assets/image 6-1.png",
         "/assets/image 11-1.png"
       ]
+    },
+    {
+      "category": "Любимый сериал",
+      "title": "Twin Peaks",
+      "image": "/assets/74ebe49d8a638b26cf4290701a9aabf1.jpg",
+      "frames": [
+        "/assets/86f39891219a5719ec3af0429c04116d.jpg",
+        "/assets/85bbff16353ba9963e8c52d4e2549c69.jpg",
+        "/assets/7ae459e3110d9cbe82c50e13235d7b1a.jpg",
+        "/assets/640d39310032a6ff207d49451753a174.jpg",
+        "/assets/3dfc5ac2b20f52f5b5a69394ea4f0b85.jpg",
+        "/assets/83ee75d859142ad26496fa5d47ebbee3.jpg",
+        "/assets/6fac9ff5cf86ccd9b7834e82b868be3a.jpg",
+        "/assets/1fd05079de84291537b5b32b5a1ef13d.jpg"
+      ]
     }
   ]
 }
