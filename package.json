@@ -1,0 +1,8 @@
+{
+  "name": "showcase-of-courtesies",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "vite", "build": "node validate.mjs && vite build", "preview": "vite preview" },
+  "dependencies": { "vue": "^3.5.0" },
+  "devDependencies": { "@vitejs/plugin-vue": "^6.0.0", "vite": "^7.0.0", "vite-plugin-singlefile": "^2.3.0" }
+}
