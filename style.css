@@ -89,14 +89,23 @@ article[tabindex="-1"]:focus { outline: none }
  .toc-number { grid-column: 3; grid-row: 1 }
 }
 .corner .contents-glass {
-  padding-inline: 4px;
+  position: relative;
+  min-height: 0;
+  line-height: 1;
+  padding: 1px 4px;
+  margin-block: 12.5px;
   border-radius: 999px;
   border: 1px solid rgb(0 0 0 / 12%);
   background-color: rgb(255 255 255 / 92%);
 }
+.corner .contents-glass::after {
+  content: "";
+  position: absolute;
+  inset: -12.5px 0;
+}
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .corner .contents-glass {
-    background-color: rgb(255 255 255 / 68%);
+    background-color: rgb(255 255 255 / 78%);
     -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
   }
