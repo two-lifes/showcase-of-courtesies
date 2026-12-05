@@ -4,13 +4,31 @@
       "category": "Любимая актриса",
       "title": "молодая Gillian Anderson",
       "image": "/assets/anderson.png",
-      "frames": "/assets/anderson-frames.png"
+      "frames": [
+        "/assets/gallery/anderson/1.png",
+        "/assets/gallery/anderson/2.png",
+        "/assets/gallery/anderson/3.png",
+        "/assets/gallery/anderson/4.png",
+        "/assets/gallery/anderson/5.png",
+        "/assets/gallery/anderson/6.png",
+        "/assets/gallery/anderson/7.png",
+        "/assets/gallery/anderson/8.png"
+      ]
     },
     {
       "category": "Любимая игра",
       "title": "Little Nightmares",
       "image": "/assets/nightmares.png",
-      "frames": "/assets/nightmares-frames.png"
+      "frames": [
+        "/assets/gallery/nightmares/1.png",
+        "/assets/gallery/nightmares/2.png",
+        "/assets/gallery/nightmares/3.png",
+        "/assets/gallery/nightmares/4.png",
+        "/assets/gallery/nightmares/5.png",
+        "/assets/gallery/nightmares/6.png",
+        "/assets/gallery/nightmares/7.png",
+        "/assets/gallery/nightmares/8.png"
+      ]
     }
   ]
 }

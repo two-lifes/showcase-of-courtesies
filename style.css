@@ -27,5 +27,8 @@ h2 { font-size: clamp(20px, 3.636364cqw, 40px); line-height: 1.2; font-weight: 7
 .muted { color: #a6a6a6 }
 .description { font-size: clamp(16px, 2cqw, 22px); margin-top: .5em; white-space: pre-line }
 img { display: block; width: 100%; object-fit: cover }
-.frames { aspect-ratio: 2; border-radius: 1.181818cqw }
+.frames { aspect-ratio: 2; display: grid; grid-auto-rows: minmax(0, 1fr); overflow: hidden; border-radius: 1.181818cqw }
+.frame-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); min-height: 0 }
+.frame-row img { height: 100%; min-height: 0 }
 .cover { aspect-ratio: 1; border-radius: 2.363636cqw; align-self: end }
+
