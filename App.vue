@@ -33,7 +33,7 @@ onUnmounted(() => observer?.disconnect())
 </script>
 
 <template>
-  <div class="corner"><a :href="contents ? home : indexUrl">{{ contents ? 'К карточкам' : 'Содержание' }}</a></div>
+  <div class="corner"><a :class="{ 'contents-glass': !contents }" :href="contents ? home : indexUrl">{{ contents ? 'К карточкам' : 'Содержание' }}</a></div>
   <main v-if="contents" class="contents" aria-labelledby="contents-heading">
     <h1 id="contents-heading">Содержание</h1>
     <nav aria-label="Содержание"><ol>
