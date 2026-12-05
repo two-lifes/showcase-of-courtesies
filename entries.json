@@ -1,21 +1,6 @@
 {
   "entries": [
     {
-      "category": "Любимая игра",
-      "title": "Little Nightmares",
-      "image": "/assets/image 12.png",
-      "frames": [
-        "/assets/image 4-1.png",
-        "/assets/image 5-1.png",
-        "/assets/image 7-1.png",
-        "/assets/image 8-1.png",
-        "/assets/image 9-1.png",
-        "/assets/image 10-1.png",
-        "/assets/image 6-1.png",
-        "/assets/image 11-1.png"
-      ]
-    },
-    {
       "category": "Любимая актриса",
       "title": "молодая Gillian Anderson",
       "image": "/assets/image 3.png",
@@ -28,6 +13,21 @@
         "/assets/image 9.png",
         "/assets/image 10.png",
         "/assets/image 11.png"
+      ]
+    },
+    {
+      "category": "Любимая игра",
+      "title": "Little Nightmares",
+      "image": "/assets/image 12.png",
+      "frames": [
+        "/assets/image 4-1.png",
+        "/assets/image 5-1.png",
+        "/assets/image 7-1.png",
+        "/assets/image 8-1.png",
+        "/assets/image 9-1.png",
+        "/assets/image 10-1.png",
+        "/assets/image 6-1.png",
+        "/assets/image 11-1.png"
       ]
     }
   ]
