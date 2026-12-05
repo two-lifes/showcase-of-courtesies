@@ -85,7 +85,7 @@ function touchEnd(e) {
       </div>
       <div class="viewer-stage" @click.self="dialog.close()" @touchstart.passive="touchStart" @touchmove.passive="touchMove" @touchend.passive="touchEnd" @touchcancel="start=null; drag=0">
         <Transition name="photo-change">
-          <img v-if="showing" :key="active" :src="asset(photos[active])" :alt="entry.title + ' — фото ' + (active + 1)" :style="{translate: drag + 'px 0'}" draggable="false">
+          <img v-if="showing" :key="active" :src="asset(photos[active])" @load="$event.target.style.setProperty('--photo-ratio', $event.target.naturalWidth / $event.target.naturalHeight)" :alt="entry.title + ' — фото ' + (active + 1)" :style="{translate: drag + 'px 0'}" draggable="false">
         </Transition>
       </div>
       <div class="viewer-bottom">
