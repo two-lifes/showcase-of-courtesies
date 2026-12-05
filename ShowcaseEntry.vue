@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue'
-const props = defineProps({ entry: { type: Object, required: true } })
+const props = defineProps({ number: { type: Number, required: true }, entry: { type: Object, required: true } })
 const asset = path => './' + path.replace(/^\/+/, '').split('/').map(encodeURIComponent).join('/')
 const rows = computed(() => {
   const images = props.entry.frames || []
@@ -34,8 +34,12 @@ function touchEnd(e) {
   <article>
     <div class="left">
       <header>
-        <p class="category">{{ entry.category }}</p>
-        <h2><template v-if="entry.title === 'молодая Gillian Anderson'"><span class="muted">молодая</span> Gillian Anderson</template><template v-else>{{ entry.title }}</template></h2>
+        <div class="entry-line">
+          <p class="toc-category">{{ entry.category }}</p>
+          <span class="toc-leader" aria-hidden="true"></span>
+          <span class="toc-number">{{ String(number).padStart(2, '0') }}</span>
+        </div>
+        <h2 class="toc-name"><template v-if="entry.title === 'молодая Gillian Anderson'"><span class="muted">молодая</span> Gillian Anderson</template><template v-else>{{ entry.title }}</template></h2>
         <p v-if="entry.description" class="description">{{ entry.description }}</p>
       </header>
       <div v-if="rows.length" class="frames" :aria-label="'Коллаж — ' + entry.title" role="group">

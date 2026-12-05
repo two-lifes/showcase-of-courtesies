@@ -22,8 +22,8 @@ article + article { margin-top: clamp(140px, 36.36cqw, 400px) }
 .left { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; padding-top: 2.363636cqw }
 header { width: min(100%, 43.272727cqw); overflow-wrap: anywhere }
 p, h2 { margin: 0 }
-.category { font-size: clamp(16px, 2.909091cqw, 32px); line-height: 1.2; font-weight: 274 }
-h2 { font-size: clamp(20px, 3.636364cqw, 40px); line-height: 1.2; font-weight: 700; letter-spacing: -.035em }
+.entry-line { display: flex; align-items: baseline; gap: clamp(5px, 1cqw, 12px); margin-bottom: .45rem }
+.entry-line .toc-leader { flex-basis: 4px }
 .muted { color: #a6a6a6 }
 .description { font-size: clamp(16px, 2cqw, 22px); margin-top: .5em; white-space: pre-line }
 img { display: block; width: 100%; object-fit: cover }

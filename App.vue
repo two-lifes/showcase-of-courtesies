@@ -48,6 +48,6 @@ onUnmounted(() => observer?.disconnect())
     </ol></nav>
   </main>
   <main v-else aria-label="Избранное">
-    <ShowcaseEntry v-for="(entry, index) in entries" :id="id(index)" :key="index" :entry="entry" tabindex="-1" />
+    <ShowcaseEntry v-for="(entry, index) in entries" :id="id(index)" :key="index" :entry="entry" :number="index + 1" tabindex="-1" />
   </main>
 </template>
