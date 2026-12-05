@@ -19,7 +19,7 @@ content:
           - name: frames
             label: Коллаж
             type: image
-            description: До 10 изображений. Перетащи кадры, чтобы изменить их порядок.
+            description: До 8 изображений. Перетащи кадры, чтобы изменить их порядок.
             options:
-              multiple: { max: 10 }
+              multiple: { max: 8 }
 
