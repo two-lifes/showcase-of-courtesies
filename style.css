@@ -49,7 +49,7 @@ html:has(.viewer[open]) { overflow: hidden }
 .viewer-close,.viewer-nav button {display:grid;place-items:center;min-width:44px;height:44px;border-radius:50%}
 .viewer-close:hover,.viewer-nav button:hover {background:#f1f1f1}
 .viewer-stage {position:relative;min-height:0;overflow:hidden;touch-action:pan-y pinch-zoom;container-type:size}
-.viewer-stage img {position:absolute;inset:0;margin:auto;width:min(100cqw, calc(100cqh * var(--photo-ratio, 1)));height:auto;max-height:100%;object-fit:contain;user-select:none;border-radius:clamp(12px,1.3vw,20px)}
+.viewer-stage .photo-surface {position:absolute;inset:0;margin:auto;width:min(100cqw, calc(100cqh * var(--photo-ratio, 1)));height:auto;aspect-ratio:var(--photo-ratio,1);max-height:100%;user-select:none;border-radius:clamp(12px,1.3vw,20px)}
 .viewer-bottom {border-top:1px solid #e6e6e6;padding-top:8px;min-width:0}
 .filmstrip {position:relative;display:flex;align-items:center;max-width:100%;min-width:0;overflow-x:auto;gap:4px;padding-block:4px;scrollbar-width:thin}
 .filmstrip button {flex:0 0 48px; height:48px; padding:3px; border:1px solid transparent; border-radius:4px;opacity:.65}
@@ -114,3 +114,22 @@ article[tabindex="-1"]:focus { outline: none }
   .corner .contents-glass { background-color: #fff; -webkit-backdrop-filter: none; backdrop-filter: none }
 }
 
+.photo-surface { display:block;position:relative;width:100%;height:100%;overflow:hidden;border-radius:inherit }
+.photo-surface img {display:block;width:100%;height:100%;opacity:1}
+.photo-pending {background:#f1f1f1}
+.photo-pending::before {content:"";position:absolute;inset:0;background:linear-gradient(100deg, transparent 20%,rgba(255,255,255,.55) 50%,transparent 80%);background-size:200% 100%}
+.photo-pending img {opacity:0}
+.viewer-stage .photo-surface img {object-fit:contain}
+@media (prefers-reduced-motion:no-preference) {
+ .photo-pending::before {animation:skeleton-sheen 1.8s ease-in-out infinite}
+ .photo-surface img {transition:opacity .24s ease-out}
+ @keyframes skeleton-sheen {from{background-position:140% 0}to{background-position:-80% 0}}
+}
+.corner .contents-glass:hover {text-decoration:none}
+@media (hover:hover) {
+ .corner .contents-glass:hover {background-color:rgba(255,255,255,.95);box-shadow:0 2px 12px rgba(0,0,0,.09)}
+}
+.corner .contents-glass:focus-visible {text-decoration:none;outline:2px solid #555;outline-offset:3px}
+@media (prefers-reduced-motion:no-preference) {
+ .corner .contents-glass {transition:background-color .18s ease,box-shadow .18s ease}
+}

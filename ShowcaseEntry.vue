@@ -1,5 +1,6 @@
 <script setup>
 import { computed, nextTick, ref } from 'vue'
+import PhotoSurface from './PhotoSurface.vue'
 const props = defineProps({ number: { type: Number, required: true }, entry: { type: Object, required: true } })
 const asset = path => './' + path.replace(/^\/+/, '').split('/').map(encodeURIComponent).join('/')
 const rows = computed(() => {
@@ -69,13 +70,13 @@ function touchEnd(e) {
       <div v-if="rows.length" class="frames" :aria-label="'Коллаж — ' + entry.title" role="group">
         <div v-for="(row, r) in rows" :key="r" class="frame-row">
           <button v-for="(path, i) in row" :key="i" class="photo-trigger" type="button" aria-haspopup="dialog" @click="openPhoto(i + (r ? rows[0].length : 0), $event)">
-            <img :src="asset(path)" :alt="entry.title + ' — кадр ' + (1 + i + (r ? rows[0].length : 0))">
+            <PhotoSurface :key="path" :src="asset(path)" :alt="entry.title + ' — кадр ' + (1 + i + (r ? rows[0].length : 0))" />
           </button>
         </div>
       </div>
     </div>
     <button class="cover photo-trigger" type="button" aria-haspopup="dialog" @click="openPhoto(photos.length - 1, $event)">
-      <img :src="asset(entry.image)" :alt="entry.title">
+      <PhotoSurface :key="entry.image" :src="asset(entry.image)" :alt="entry.title" :eager="number === 1" :priority="number === 1" />
     </button>
     <dialog ref="dialog" class="viewer" :aria-label="'Фотографии — ' + entry.title"
       @close="closed" @keydown.left.prevent="step(-1)" @keydown.right.prevent="step(1)">
@@ -85,12 +86,12 @@ function touchEnd(e) {
       </div>
       <div class="viewer-stage" @click.self="dialog.close()" @touchstart.passive="touchStart" @touchmove.passive="touchMove" @touchend.passive="touchEnd" @touchcancel="start=null; drag=0">
         <Transition name="photo-change">
-          <img v-if="showing" :key="active" :src="asset(photos[active])" @load="$event.target.style.setProperty('--photo-ratio', $event.target.naturalWidth / $event.target.naturalHeight)" :alt="entry.title + ' — фото ' + (active + 1)" :style="{translate: drag + 'px 0'}" draggable="false">
+          <PhotoSurface v-if="showing" :key="active" :src="asset(photos[active])" eager priority :alt="entry.title + ' — фото ' + (active + 1)" :style="{translate: drag + 'px 0'}" />
         </Transition>
       </div>
       <div class="viewer-bottom">
         <nav v-if="showing && photos.length > 1" class="filmstrip" aria-label="Выбрать фотографию">
-          <button v-for="(photo, i) in photos" :key="i" :aria-label="'Выбрать фото ' + (i+1)" :aria-current="i === active ? 'true' : undefined" @click="selectPhoto(i)"><img :src="asset(photo)" alt="" draggable="false"></button>
+          <button v-for="(photo, i) in photos" :key="i" :aria-label="'Выбрать фото ' + (i+1)" :aria-current="i === active ? 'true' : undefined" @click="selectPhoto(i)"><PhotoSurface :key="photo" :src="asset(photo)" alt="" /></button>
         </nav>
         <nav class="viewer-nav" aria-label="Листание фотографий">
           <button v-if="photos.length > 1" aria-label="Предыдущая фотография" @click="step(-1)"><svg viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></svg></button>
