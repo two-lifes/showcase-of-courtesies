@@ -89,19 +89,19 @@ article[tabindex="-1"]:focus { outline: none }
  .toc-number { grid-column: 3; grid-row: 1 }
 }
 .corner .contents-glass {
-  padding-inline: 18px;
+  padding-inline: 4px;
   border-radius: 999px;
   border: 1px solid rgb(0 0 0 / 12%);
-  background-color: rgb(248 248 248 / 92%);
+  background-color: rgb(255 255 255 / 92%);
 }
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .corner .contents-glass {
-    background-color: rgb(248 248 248 / 68%);
+    background-color: rgb(255 255 255 / 68%);
     -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
   }
 }
 @media (prefers-reduced-transparency: reduce) {
-  .corner .contents-glass { background-color: #f8f8f8; -webkit-backdrop-filter: none; backdrop-filter: none }
+  .corner .contents-glass { background-color: #fff; -webkit-backdrop-filter: none; backdrop-filter: none }
 }
 
