@@ -92,8 +92,8 @@ article[tabindex="-1"]:focus { outline: none }
   position: relative;
   min-height: 0;
   line-height: 1;
-  padding: 1px 14px;
-  margin-block: 13.5px;
+  padding: 5px 12px;
+  margin-block: 9.5px;
   border-radius: 999px;
   border: 0;
   background-color: rgb(255 255 255 / 92%);
@@ -101,7 +101,7 @@ article[tabindex="-1"]:focus { outline: none }
 .corner .contents-glass::after {
   content: "";
   position: absolute;
-  inset: -13.5px 0;
+  inset: -9.5px 0;
 }
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .corner .contents-glass {
