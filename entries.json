@@ -2,8 +2,8 @@
   "entries": [
     {
       "category": "Любимая актриса",
-      "title": "Gillian Anderson",
-      "description": "молодая",
+      "title": "молодая Gillian Anderson",
+      "description": "",
       "image": "/assets/anderson.png",
       "frames": "/assets/anderson-frames.png"
     },

@@ -12,7 +12,8 @@ function img(src,alt,cl){
 const records=JSON.parse(read('entries.json','utf8')).entries;
 const rows=records.map((e,i)=>{
  if(!e.title||!e.category||!e.image)throw Error('Заполните запись '+(i+1));
- return '<article><header><span class="num">'+String(i+1).padStart(2,'0')+'</span><h2>'+esc(e.title)+'</h2><span class="category">'+esc(e.category)+'</span></header><div class="visual"><div class="secondary">'+(e.description?'<p>'+esc(e.description)+'</p>':'')+img(e.frames,'Кадры — '+e.title,'frames')+'</div>'+img(e.image,e.title,'cover')+'</div></article>'
+ const title = e.title === 'молодая Gillian Anderson' ? '<span class="muted">молодая</span> Gillian Anderson' : esc(e.title);
+ return '<article><div class="left"><header><p class="category">'+esc(e.category)+'</p><h2>'+title+'</h2>'+(e.description?'<p class="description">'+esc(e.description)+'</p>':'')+'</header>'+img(e.frames,'Кадры — '+e.title,'frames')+'</div>'+img(e.image,e.title,'cover')+'</article>';
 }).join('\n');
 mkdirSync('dist',{recursive:true});cpSync('assets','dist/assets',{recursive:true});
 write('dist/index.html','<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Избранное</title><style>'+read('style.css','utf8')+'</style><main aria-label="Избранное">'+rows+'</main></html>');
