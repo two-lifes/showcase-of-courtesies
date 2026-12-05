@@ -36,15 +36,38 @@ img { display: block; width: 100%; object-fit: cover }
 .photo-trigger:focus-visible { outline: 3px solid white; outline-offset: -4px; position: relative; z-index: 1 }
 .cover img { height: 100% }
 html:has(.viewer[open]) { overflow: hidden }
-.viewer { position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; height: 100dvh; max-height: none; padding: 0; margin: 0; border: 0; background: #101010; color: white; font-family: inherit }
-.viewer::backdrop { background: #101010 }
-.viewer-stage { position: absolute; inset: max(56px,calc(env(safe-area-inset-top) + 52px)) 12px max(68px,calc(env(safe-area-inset-bottom) + 64px)); display: grid; place-items: center; touch-action: pan-y pinch-zoom }
-.viewer-stage img { height: 100%; min-height: 0; object-fit: contain; user-select: none }
-.viewer button { font: inherit; font-size: 26px; border: 0; border-radius: 50%; width: 48px; height: 48px; color: white; background: #282828; cursor: pointer }
-.viewer-close { position: absolute; right: max(12px,env(safe-area-inset-right)); top: max(6px,env(safe-area-inset-top)) }
-.viewer-nav { position: absolute; bottom: max(8px,env(safe-area-inset-bottom)); inset-inline: 0; display: flex; align-items: center; justify-content: center; gap: 20px; font-variant-numeric: tabular-nums }
-.viewer button:focus-visible { outline: 2px solid white; outline-offset: 2px }
-
+.viewer { position:fixed; inset:0; width:100%; max-width:none; height:100%; height:100dvh; max-height:none; margin:0; border:0; background:#fff; color:#171717; font-family:inherit; padding: max(10px,env(safe-area-inset-top)) max(16px,4vw) max(10px,env(safe-area-inset-bottom)); }
+.viewer[open] { display:grid; grid-template-rows:auto minmax(0,1fr) auto; gap:clamp(8px,2vh,24px) }
+.viewer::backdrop {background:white}
+.viewer-bar,.viewer-bottom { display:flex; align-items:center; justify-content:space-between; gap:16px }
+.viewer-bar { border-bottom:1px solid #e6e6e6; padding:6px 0 12px }
+.viewer-bar small { font-size:12px; font-weight:350; color:#555 }
+.viewer-bar p { font-size:clamp(19px,2vw,32px); font-weight:260; line-height:1.15; letter-spacing:-.04em }
+.viewer button { border:0; background:transparent; color:inherit; padding:0; cursor:pointer; font:inherit }
+.viewer button:focus-visible {outline:2px solid #555; outline-offset:-2px}
+.viewer button svg { width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.25 }
+.viewer-close,.viewer-nav button {display:grid;place-items:center;min-width:44px;height:44px;border-radius:50%}
+.viewer-close:hover,.viewer-nav button:hover {background:#f1f1f1}
+.viewer-stage {position:relative;min-height:0;overflow:hidden;touch-action:pan-y pinch-zoom}
+.viewer-stage img {position:absolute;inset:0;margin:auto;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;user-select:none; pointer-events:none}
+.viewer-stage {cursor:default}
+.viewer-stage img {width:100%;height:100%;pointer-events:auto}
+.viewer-bottom {border-top:1px solid #e6e6e6;padding-top:8px;min-width:0}
+.filmstrip {position:relative;display:flex;align-items:center;max-width:100%;min-width:0;overflow-x:auto;gap:4px;padding-block:4px;scrollbar-width:thin}
+.filmstrip button {flex:0 0 48px; height:48px; padding:3px; border:1px solid transparent; border-radius:4px;opacity:.65}
+.filmstrip button[aria-current=true],.filmstrip button:hover {opacity:1}
+.filmstrip button[aria-current=true] {border-color:#444}
+.filmstrip img {height:100%;border-radius:1px}
+.viewer-nav {display:flex;align-items:center;gap:4px;white-space:nowrap;margin-left:auto;font-size:13px;font-weight:350;font-variant-numeric:tabular-nums}
+@media (max-width:600px) and (orientation:portrait) {
+ .viewer-bottom {display:grid;gap:2px; justify-content:stretch}
+ .viewer-nav {justify-self:center;margin:0}
+ .filmstrip {margin-inline:auto}
+}
+@media (prefers-reduced-motion:no-preference) {
+ .photo-change-enter-active,.photo-change-leave-active {transition:opacity .17s ease-out}
+ .photo-change-enter-from,.photo-change-leave-to {opacity:0}
+}
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth } }
 .corner { position: fixed; top: max(12px,env(safe-area-inset-top)); right: max(18px,env(safe-area-inset-right)); z-index: 4 }
 .corner a { display: grid; place-items: center; min-height: 44px; padding: 0 10px; background: #fff; color: #141414; font-size: 15px; font-weight: 350; text-decoration: none }
@@ -83,3 +106,4 @@ article[tabindex="-1"]:focus { outline: none }
 @media (prefers-reduced-transparency: reduce) {
   .corner .contents-glass { background-color: #f8f8f8; -webkit-backdrop-filter: none; backdrop-filter: none }
 }
+

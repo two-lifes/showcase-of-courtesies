@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, nextTick, ref } from 'vue'
 const props = defineProps({ number: { type: Number, required: true }, entry: { type: Object, required: true } })
 const asset = path => './' + path.replace(/^\/+/, '').split('/').map(encodeURIComponent).join('/')
 const rows = computed(() => {
@@ -11,15 +11,38 @@ const rows = computed(() => {
 const dialog = ref(null)
 const active = ref(0)
 const photos = computed(() => [...(props.entry.frames || []), props.entry.image].filter(Boolean))
+const showing = ref(false)
+const drag = ref(0)
 let opener, start
+function selectPhoto(n) {
+  active.value = (n + photos.value.length) % photos.value.length
+  nextTick(() => {
+    const strip = dialog.value?.querySelector('.filmstrip')
+    const thumb = strip?.children[active.value]
+    if (thumb) strip.scrollLeft = thumb.offsetLeft - (strip.clientWidth - thumb.clientWidth) / 2
+  })
+}
 function openPhoto(index, event) {
-  active.value = index
   opener = event.currentTarget
+  showing.value = true
+  selectPhoto(index)
   dialog.value.showModal()
 }
-function step(n) { active.value = (active.value + n + photos.value.length) % photos.value.length }
+function closed() {
+  showing.value = false
+  start = null
+  drag.value = 0
+  opener?.focus({ preventScroll: true })
+}
+function step(n) { selectPhoto(active.value + n) }
 function touchStart(e) {
+  drag.value = 0
   start = e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null
+}
+function touchMove(e) {
+  if (!start || e.touches.length !== 1) { start = null; drag.value = 0; return }
+  const dx = e.touches[0].clientX - start[0], dy = e.touches[0].clientY - start[1]
+  drag.value = Math.abs(dx) > Math.abs(dy) * 1.4 ? Math.max(-100, Math.min(100, dx * .5)) : 0
 }
 function touchEnd(e) {
   if (start && !e.touches.length) {
@@ -27,6 +50,7 @@ function touchEnd(e) {
     if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.4) step(dx < 0 ? 1 : -1)
   }
   start = null
+  drag.value = 0
 }
 </script>
 
@@ -54,19 +78,29 @@ function touchEnd(e) {
       <img :src="asset(entry.image)" :alt="entry.title">
     </button>
     <dialog ref="dialog" class="viewer" :aria-label="'Фотографии — ' + entry.title"
-      @close="opener?.focus({ preventScroll: true })"
-      @keydown.left.prevent="step(-1)" @keydown.right.prevent="step(1)">
-      <div class="viewer-stage" @click.self="dialog.close()" @touchstart.passive="touchStart" @touchend.passive="touchEnd" @touchcancel="start = null">
-        <img :src="asset(photos[active])" :alt="entry.title + ' — фото ' + (active + 1)" draggable="false">
+      @close="closed" @keydown.left.prevent="step(-1)" @keydown.right.prevent="step(1)">
+      <div class="viewer-bar">
+        <div><small>{{ entry.category }}</small><p>{{ entry.title }}</p></div>
+        <button class="viewer-close" autofocus aria-label="Закрыть" @click="dialog.close()"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
       </div>
-      <button autofocus class="viewer-close" aria-label="Закрыть" @click="dialog.close()">×</button>
-      <nav class="viewer-nav" aria-label="Листание фотографий">
-        <button v-if="photos.length > 1" aria-label="Предыдущая фотография" @click="step(-1)">←</button>
-        <span aria-live="polite" aria-atomic="true">{{ active + 1 }} / {{ photos.length }}</span>
-        <button v-if="photos.length > 1" aria-label="Следующая фотография" @click="step(1)">→</button>
-      </nav>
+      <div class="viewer-stage" @click.self="dialog.close()" @touchstart.passive="touchStart" @touchmove.passive="touchMove" @touchend.passive="touchEnd" @touchcancel="start=null; drag=0">
+        <Transition name="photo-change">
+          <img v-if="showing" :key="active" :src="asset(photos[active])" :alt="entry.title + ' — фото ' + (active + 1)" :style="{translate: drag + 'px 0'}" draggable="false">
+        </Transition>
+      </div>
+      <div class="viewer-bottom">
+        <nav v-if="showing && photos.length > 1" class="filmstrip" aria-label="Выбрать фотографию">
+          <button v-for="(photo, i) in photos" :key="i" :aria-label="'Выбрать фото ' + (i+1)" :aria-current="i === active ? 'true' : undefined" @click="selectPhoto(i)"><img :src="asset(photo)" alt="" draggable="false"></button>
+        </nav>
+        <nav class="viewer-nav" aria-label="Листание фотографий">
+          <button v-if="photos.length > 1" aria-label="Предыдущая фотография" @click="step(-1)"><svg viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></svg></button>
+          <span aria-live="polite" aria-atomic="true">{{ String(active + 1).padStart(2,'0') }} / {{ String(photos.length).padStart(2,'0') }}</span>
+          <button v-if="photos.length > 1" aria-label="Следующая фотография" @click="step(1)"><svg viewBox="0 0 24 24"><path d="m10 5 7 7-7 7"/></svg></button>
+        </nav>
+      </div>
     </dialog>
   </article>
 </template>
+
 
 
