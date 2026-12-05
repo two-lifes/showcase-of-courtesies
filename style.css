@@ -32,3 +32,15 @@ img { display: block; width: 100%; object-fit: cover }
 .frame-row img { height: 100%; min-height: 0 }
 .cover { aspect-ratio: 1; border-radius: 2.363636cqw; align-self: end }
 
+.photo-trigger { display: block; min-width: 0; min-height: 0; padding: 0; border: 0; background: transparent; overflow: hidden; cursor: zoom-in }
+.photo-trigger:focus-visible { outline: 3px solid white; outline-offset: -4px; position: relative; z-index: 1 }
+.cover img { height: 100% }
+html:has(.viewer[open]) { overflow: hidden }
+.viewer { position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; height: 100dvh; max-height: none; padding: 0; margin: 0; border: 0; background: #101010; color: white; font-family: inherit }
+.viewer::backdrop { background: #101010 }
+.viewer-stage { position: absolute; inset: max(56px,calc(env(safe-area-inset-top) + 52px)) 12px max(68px,calc(env(safe-area-inset-bottom) + 64px)); display: grid; place-items: center; touch-action: pan-y pinch-zoom }
+.viewer-stage img { height: 100%; min-height: 0; object-fit: contain; user-select: none }
+.viewer button { font: inherit; font-size: 26px; border: 0; border-radius: 50%; width: 48px; height: 48px; color: white; background: #282828; cursor: pointer }
+.viewer-close { position: absolute; right: max(12px,env(safe-area-inset-right)); top: max(6px,env(safe-area-inset-top)) }
+.viewer-nav { position: absolute; bottom: max(8px,env(safe-area-inset-bottom)); inset-inline: 0; display: flex; align-items: center; justify-content: center; gap: 20px; font-variant-numeric: tabular-nums }
+.viewer button:focus-visible { outline: 2px solid white; outline-offset: 2px }
