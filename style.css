@@ -6,22 +6,26 @@
   font-display: swap;
 }
 * { box-sizing: border-box }
-body { margin: 0; background: #fff; color: #080808; font-family: Inter, sans-serif; font-optical-sizing: auto }
-main { width: min(58%, 1120px); margin: min(12.66vw, 244px) auto min(8.5vw, 164px); container-type: inline-size }
-article { display: grid; grid-template-columns: minmax(0,264fr) minmax(0,262fr); column-gap: 8.68%; align-items: stretch }
-article + article { margin-top: 18.06cqw }
-.left { display: flex; flex-direction: column; justify-content: space-between; gap: 1cqw }
-header { padding-top: 2.4cqw; overflow-wrap: anywhere }
-p, h2 { margin: 0 }
-.category { font-size: clamp(17px, 3.2cqw, 36px); font-weight: 300; line-height: 1.15; letter-spacing: -.04em }
-h2 { width: fit-content; max-width: 114%; margin-top: .09em; font-size: clamp(21px, 4.05cqw, 46px); line-height: 1.09; font-weight: 640; letter-spacing: -.05em }
-.muted { color: #a4a4a4 }
-.description { font-size: clamp(16px, 3cqw, 28px); margin-top: .5em; white-space: pre-line }
-img { display: block; width: 100% }
-.frames { height: auto; border-radius: 2.3% / 4.6% }
-.cover { aspect-ratio: 1; object-fit: cover; border-radius: 5%; align-self: end }
-@media (max-width: 760px) {
-  main { width: calc(100% - 32px); margin-block: 12vw }
-  article { column-gap: 5% }
-  h2 { max-width: 100% }
+body { margin: 0; background: white; color: black; font-family: Inter, sans-serif; font-optical-sizing: auto }
+main {
+  width: min(1100px, calc(100% - 32px));
+  margin: min(13.18vw, 253px) auto min(9vw, 170px);
+  container-type: inline-size;
 }
+article {
+  display: grid;
+  grid-template-columns: minmax(0,504fr) minmax(0,500fr);
+  column-gap: 8.7272727%;
+  align-items: stretch;
+}
+article + article { margin-top: 18.181818cqw }
+.left { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; padding-top: 2.363636cqw }
+header { width: min(100%, 43.272727cqw); overflow-wrap: anywhere }
+p, h2 { margin: 0 }
+.category { font-size: clamp(16px, 2.909091cqw, 32px); line-height: 1.2; font-weight: 274 }
+h2 { font-size: clamp(20px, 3.636364cqw, 40px); line-height: 1.2; font-weight: 700; letter-spacing: -.035em }
+.muted { color: #a6a6a6 }
+.description { font-size: clamp(16px, 2cqw, 22px); margin-top: .5em; white-space: pre-line }
+img { display: block; width: 100%; object-fit: cover }
+.frames { aspect-ratio: 2; border-radius: 1.181818cqw }
+.cover { aspect-ratio: 1; border-radius: 2.363636cqw; align-self: end }
