@@ -1,6 +1,9 @@
 <script setup>
-import { ref } from 'vue'
-const props = defineProps({ src: String, alt: String, eager: Boolean, priority: Boolean })
+import { ref, computed } from 'vue'
+import images from 'virtual:gallery-images'
+const props = defineProps({ src: String, sizes: String, alt: String, eager: Boolean, priority: Boolean })
+const variants = computed(() => images[props.src] || [])
+const srcset = computed(() => variants.value.map(v => v.url + ' ' + v.width + 'w').join(', ') || undefined)
 const state = ref('pending')
 const ratio = ref(1)
 async function loaded(event) {
@@ -15,6 +18,6 @@ async function loaded(event) {
 
 <template>
   <span class="photo-surface" :class="'photo-' + state" :style="{ '--photo-ratio': ratio }">
-    <img :src="props.src" :alt="alt" :loading="eager ? 'eager' : 'lazy'" :fetchpriority="priority ? 'high' : 'auto'" decoding="async" draggable="false" @load="loaded" @error="state = 'failed'">
+    <img :srcset="srcset" :sizes="sizes" :src="variants[0]?.url || props.src" :alt="alt" :loading="eager ? 'eager' : 'lazy'" :fetchpriority="priority ? 'high' : 'auto'" decoding="async" draggable="false" @load="loaded" @error="state = 'failed'">
   </span>
 </template>
